@@ -1,0 +1,909 @@
+{
+  "version": "1.0.0",
+  "generated": "2026-01-17T17:04:08.795Z",
+  "stack": {
+    "primaryLanguage": "typescript",
+    "languages": [
+      "typescript"
+    ],
+    "frameworks": [],
+    "buildTools": [],
+    "testFrameworks": [],
+    "packageManager": null,
+    "isMonorepo": false,
+    "hasDocker": false,
+    "hasCI": false
+  },
+  "structure": {
+    "totalFiles": 67,
+    "topDirectories": [
+      {
+        "name": "AGENTS.md",
+        "fileCount": 1
+      },
+      {
+        "name": "apps",
+        "fileCount": 40
+      },
+      {
+        "name": "Arquitecture.md",
+        "fileCount": 1
+      },
+      {
+        "name": "Backlog completo.md",
+        "fileCount": 1
+      },
+      {
+        "name": "Omniware AI - Estimated Epics.md",
+        "fileCount": 1
+      },
+      {
+        "name": "Omniware AI - quick start.md",
+        "fileCount": 1
+      },
+      {
+        "name": "omniware-ai-core",
+        "fileCount": 15
+      },
+      {
+        "name": "PRD Master.md",
+        "fileCount": 1
+      },
+      {
+        "name": "PRDs",
+        "fileCount": 3
+      },
+      {
+        "name": "Project Structure.md",
+        "fileCount": 1
+      },
+      {
+        "name": "Roadmap Gannt Simplificado.md",
+        "fileCount": 1
+      },
+      {
+        "name": "Tech Decisions - ADR.md",
+        "fileCount": 1
+      }
+    ],
+    "languageDistribution": [
+      {
+        "extension": ".ts",
+        "count": 47
+      },
+      {
+        "extension": ".md",
+        "count": 12
+      },
+      {
+        "extension": ".json",
+        "count": 6
+      },
+      {
+        "extension": ".yaml",
+        "count": 1
+      },
+      {
+        "extension": ".yml",
+        "count": 1
+      }
+    ]
+  },
+  "architecture": {
+    "layers": [
+      {
+        "name": "Controllers",
+        "description": "Request handling and routing",
+        "directories": [
+          "omniware-ai-core/apps/api/src",
+          "omniware-ai-core/apps/api/src/config",
+          "apps/api/src/modules/tenant",
+          "apps/api/src/modules/observability",
+          "apps/api/src/modules/llm",
+          "apps/api/src/modules/health",
+          "apps/api/src/modules/guardrails",
+          "apps/api/src/modules/conversation",
+          "apps/api/src/modules/channels",
+          "apps/api/src/modules/auth",
+          "apps/api/src/infrastructure/queue",
+          "apps/api/src/infrastructure/database",
+          "apps/api/src/infrastructure/cache",
+          "omniware-ai-core/apps/api/src/infrastructure/logger",
+          "apps/api/src/modules/tenant/entities",
+          "apps/api/src/modules/tenant/dto",
+          "apps/api/src/modules/llm/dto",
+          "apps/api/src/modules/guardrails/dto",
+          "apps/api/src/modules/conversation/dto",
+          "apps/api/src/modules/auth/dto"
+        ],
+        "symbolCount": 37,
+        "dependsOn": [
+          "Services"
+        ]
+      },
+      {
+        "name": "Services",
+        "description": "Business logic and orchestration",
+        "directories": [
+          "apps/api/src/modules/tenant",
+          "apps/api/src/modules/observability",
+          "apps/api/src/modules/llm",
+          "apps/api/src/modules/guardrails",
+          "apps/api/src/modules/conversation",
+          "apps/api/src/modules/channels",
+          "apps/api/src/modules/auth",
+          "apps/api/src/infrastructure/database",
+          "apps/api/src/infrastructure/cache",
+          "omniware-ai-core/apps/api/src/infrastructure/logger"
+        ],
+        "symbolCount": 11,
+        "dependsOn": []
+      }
+    ],
+    "patterns": [
+      {
+        "name": "Service Layer",
+        "confidence": 0.85,
+        "description": "Encapsulates business logic in service classes",
+        "occurrences": 10
+      },
+      {
+        "name": "Controller",
+        "confidence": 0.9,
+        "description": "Handles incoming requests and returns responses",
+        "occurrences": 8
+      }
+    ],
+    "entryPoints": [
+      "omniware-ai-core/apps/api/src/main.ts",
+      "omniware-ai-core/apps/api/src/config/index.ts"
+    ]
+  },
+  "symbols": {
+    "classes": [
+      {
+        "name": "AppModule",
+        "kind": "class",
+        "file": "omniware-ai-core/apps/api/src/app.module.ts",
+        "line": 51,
+        "exported": true
+      },
+      {
+        "name": "AuthController",
+        "kind": "class",
+        "file": "apps/api/src/modules/auth/auth.controller.ts",
+        "line": 8,
+        "exported": true
+      },
+      {
+        "name": "AuthModule",
+        "kind": "class",
+        "file": "apps/api/src/modules/auth/auth.module.ts",
+        "line": 9,
+        "exported": true
+      },
+      {
+        "name": "AuthService",
+        "kind": "class",
+        "file": "apps/api/src/modules/auth/auth.service.ts",
+        "line": 9,
+        "exported": true
+      },
+      {
+        "name": "CacheModule",
+        "kind": "class",
+        "file": "apps/api/src/infrastructure/cache/cache.module.ts",
+        "line": 9,
+        "exported": true
+      },
+      {
+        "name": "ChannelRegistryService",
+        "kind": "class",
+        "file": "apps/api/src/modules/channels/channel-registry.service.ts",
+        "line": 5,
+        "exported": true
+      },
+      {
+        "name": "ChannelsController",
+        "kind": "class",
+        "file": "apps/api/src/modules/channels/channels.controller.ts",
+        "line": 6,
+        "exported": true
+      },
+      {
+        "name": "ChannelsModule",
+        "kind": "class",
+        "file": "apps/api/src/modules/channels/channels.module.ts",
+        "line": 10,
+        "exported": true
+      },
+      {
+        "name": "CompletionRequestDto",
+        "kind": "class",
+        "file": "apps/api/src/modules/llm/dto/completion-request.dto.ts",
+        "line": 3,
+        "exported": true
+      },
+      {
+        "name": "CompletionResponseDto",
+        "kind": "class",
+        "file": "apps/api/src/modules/llm/dto/completion-response.dto.ts",
+        "line": 1,
+        "exported": true
+      },
+      {
+        "name": "ConversationController",
+        "kind": "class",
+        "file": "apps/api/src/modules/conversation/conversation.controller.ts",
+        "line": 7,
+        "exported": true
+      },
+      {
+        "name": "ConversationModule",
+        "kind": "class",
+        "file": "apps/api/src/modules/conversation/conversation.module.ts",
+        "line": 11,
+        "exported": true
+      },
+      {
+        "name": "ConversationRequestDto",
+        "kind": "class",
+        "file": "apps/api/src/modules/conversation/dto/conversation-request.dto.ts",
+        "line": 3,
+        "exported": true
+      },
+      {
+        "name": "ConversationResponseDto",
+        "kind": "class",
+        "file": "apps/api/src/modules/conversation/dto/conversation-response.dto.ts",
+        "line": 1,
+        "exported": true
+      },
+      {
+        "name": "ConversationService",
+        "kind": "class",
+        "file": "apps/api/src/modules/conversation/conversation.service.ts",
+        "line": 14,
+        "exported": true
+      },
+      {
+        "name": "CreateTenantDto",
+        "kind": "class",
+        "file": "apps/api/src/modules/tenant/dto/create-tenant.dto.ts",
+        "line": 3,
+        "exported": true
+      },
+      {
+        "name": "DatabaseModule",
+        "kind": "class",
+        "file": "apps/api/src/infrastructure/database/database.module.ts",
+        "line": 9,
+        "exported": true
+      },
+      {
+        "name": "GuardrailCheckDto",
+        "kind": "class",
+        "file": "apps/api/src/modules/guardrails/dto/guardrail-check.dto.ts",
+        "line": 3,
+        "exported": true
+      },
+      {
+        "name": "GuardrailResponseDto",
+        "kind": "class",
+        "file": "apps/api/src/modules/guardrails/dto/guardrail-response.dto.ts",
+        "line": 1,
+        "exported": true
+      },
+      {
+        "name": "GuardrailsController",
+        "kind": "class",
+        "file": "apps/api/src/modules/guardrails/guardrails.controller.ts",
+        "line": 7,
+        "exported": true
+      },
+      {
+        "name": "GuardrailsModule",
+        "kind": "class",
+        "file": "apps/api/src/modules/guardrails/guardrails.module.ts",
+        "line": 9,
+        "exported": true
+      },
+      {
+        "name": "GuardrailsService",
+        "kind": "class",
+        "file": "apps/api/src/modules/guardrails/guardrails.service.ts",
+        "line": 6,
+        "exported": true
+      },
+      {
+        "name": "HealthController",
+        "kind": "class",
+        "file": "apps/api/src/modules/health/health.controller.ts",
+        "line": 7,
+        "exported": true
+      },
+      {
+        "name": "HealthModule",
+        "kind": "class",
+        "file": "apps/api/src/modules/health/health.module.ts",
+        "line": 9,
+        "exported": true
+      },
+      {
+        "name": "LlmController",
+        "kind": "class",
+        "file": "apps/api/src/modules/llm/llm.controller.ts",
+        "line": 7,
+        "exported": true
+      },
+      {
+        "name": "LlmModule",
+        "kind": "class",
+        "file": "apps/api/src/modules/llm/llm.module.ts",
+        "line": 10,
+        "exported": true
+      },
+      {
+        "name": "LlmService",
+        "kind": "class",
+        "file": "apps/api/src/modules/llm/llm.service.ts",
+        "line": 7,
+        "exported": true
+      },
+      {
+        "name": "LoggerModule",
+        "kind": "class",
+        "file": "omniware-ai-core/apps/api/src/infrastructure/logger/logger.module.ts",
+        "line": 9,
+        "exported": true
+      },
+      {
+        "name": "LoggerService",
+        "kind": "class",
+        "file": "omniware-ai-core/apps/api/src/infrastructure/logger/logger.service.ts",
+        "line": 6,
+        "exported": true
+      },
+      {
+        "name": "LoginDto",
+        "kind": "class",
+        "file": "apps/api/src/modules/auth/dto/login.dto.ts",
+        "line": 3,
+        "exported": true
+      },
+      {
+        "name": "ObservabilityController",
+        "kind": "class",
+        "file": "apps/api/src/modules/observability/observability.controller.ts",
+        "line": 5,
+        "exported": true
+      },
+      {
+        "name": "ObservabilityModule",
+        "kind": "class",
+        "file": "apps/api/src/modules/observability/observability.module.ts",
+        "line": 9,
+        "exported": true
+      },
+      {
+        "name": "ObservabilityService",
+        "kind": "class",
+        "file": "apps/api/src/modules/observability/observability.service.ts",
+        "line": 5,
+        "exported": true
+      },
+      {
+        "name": "PrismaService",
+        "kind": "class",
+        "file": "apps/api/src/infrastructure/database/prisma.service.ts",
+        "line": 7,
+        "exported": true
+      },
+      {
+        "name": "QueueModule",
+        "kind": "class",
+        "file": "apps/api/src/infrastructure/queue/queue.module.ts",
+        "line": 22,
+        "exported": true
+      },
+      {
+        "name": "RedisService",
+        "kind": "class",
+        "file": "apps/api/src/infrastructure/cache/redis.service.ts",
+        "line": 7,
+        "exported": true
+      },
+      {
+        "name": "RefreshTokenDto",
+        "kind": "class",
+        "file": "apps/api/src/modules/auth/dto/refresh-token.dto.ts",
+        "line": 3,
+        "exported": true
+      },
+      {
+        "name": "TenantController",
+        "kind": "class",
+        "file": "apps/api/src/modules/tenant/tenant.controller.ts",
+        "line": 7,
+        "exported": true
+      },
+      {
+        "name": "TenantModule",
+        "kind": "class",
+        "file": "apps/api/src/modules/tenant/tenant.module.ts",
+        "line": 9,
+        "exported": true
+      },
+      {
+        "name": "TenantService",
+        "kind": "class",
+        "file": "apps/api/src/modules/tenant/tenant.service.ts",
+        "line": 7,
+        "exported": true
+      },
+      {
+        "name": "TokenResponseDto",
+        "kind": "class",
+        "file": "apps/api/src/modules/auth/dto/token-response.dto.ts",
+        "line": 1,
+        "exported": true
+      },
+      {
+        "name": "EnvironmentVariables",
+        "kind": "class",
+        "file": "omniware-ai-core/apps/api/src/config/env.validation.ts",
+        "line": 11,
+        "exported": false
+      }
+    ],
+    "interfaces": [
+      {
+        "name": "ChannelDefinition",
+        "kind": "interface",
+        "file": "apps/api/src/modules/channels/channel.interface.ts",
+        "line": 1,
+        "exported": true
+      },
+      {
+        "name": "Tenant",
+        "kind": "interface",
+        "file": "apps/api/src/modules/tenant/entities/tenant.entity.ts",
+        "line": 1,
+        "exported": true
+      }
+    ],
+    "functions": [
+      {
+        "name": "validate",
+        "kind": "function",
+        "file": "omniware-ai-core/apps/api/src/config/env.validation.ts",
+        "line": 57,
+        "exported": true
+      },
+      {
+        "name": "bootstrap",
+        "kind": "function",
+        "file": "omniware-ai-core/apps/api/src/main.ts",
+        "line": 9,
+        "exported": false
+      }
+    ],
+    "types": [
+      {
+        "name": "ConversationMessage",
+        "kind": "type",
+        "file": "apps/api/src/modules/conversation/conversation.service.ts",
+        "line": 7,
+        "exported": false
+      }
+    ],
+    "enums": [
+      {
+        "name": "Environment",
+        "kind": "enum",
+        "file": "omniware-ai-core/apps/api/src/config/env.validation.ts",
+        "line": 4,
+        "exported": false
+      }
+    ]
+  },
+  "publicAPI": [
+    {
+      "name": "AppModule",
+      "kind": "class",
+      "file": "omniware-ai-core/apps/api/src/app.module.ts",
+      "line": 51,
+      "exported": true
+    },
+    {
+      "name": "AuthController",
+      "kind": "class",
+      "file": "apps/api/src/modules/auth/auth.controller.ts",
+      "line": 8,
+      "exported": true
+    },
+    {
+      "name": "AuthModule",
+      "kind": "class",
+      "file": "apps/api/src/modules/auth/auth.module.ts",
+      "line": 9,
+      "exported": true
+    },
+    {
+      "name": "AuthService",
+      "kind": "class",
+      "file": "apps/api/src/modules/auth/auth.service.ts",
+      "line": 9,
+      "exported": true
+    },
+    {
+      "name": "CacheModule",
+      "kind": "class",
+      "file": "apps/api/src/infrastructure/cache/cache.module.ts",
+      "line": 9,
+      "exported": true
+    },
+    {
+      "name": "ChannelDefinition",
+      "kind": "interface",
+      "file": "apps/api/src/modules/channels/channel.interface.ts",
+      "line": 1,
+      "exported": true
+    },
+    {
+      "name": "ChannelRegistryService",
+      "kind": "class",
+      "file": "apps/api/src/modules/channels/channel-registry.service.ts",
+      "line": 5,
+      "exported": true
+    },
+    {
+      "name": "ChannelsController",
+      "kind": "class",
+      "file": "apps/api/src/modules/channels/channels.controller.ts",
+      "line": 6,
+      "exported": true
+    },
+    {
+      "name": "ChannelsModule",
+      "kind": "class",
+      "file": "apps/api/src/modules/channels/channels.module.ts",
+      "line": 10,
+      "exported": true
+    },
+    {
+      "name": "CompletionRequestDto",
+      "kind": "class",
+      "file": "apps/api/src/modules/llm/dto/completion-request.dto.ts",
+      "line": 3,
+      "exported": true
+    },
+    {
+      "name": "CompletionResponseDto",
+      "kind": "class",
+      "file": "apps/api/src/modules/llm/dto/completion-response.dto.ts",
+      "line": 1,
+      "exported": true
+    },
+    {
+      "name": "ConversationController",
+      "kind": "class",
+      "file": "apps/api/src/modules/conversation/conversation.controller.ts",
+      "line": 7,
+      "exported": true
+    },
+    {
+      "name": "ConversationModule",
+      "kind": "class",
+      "file": "apps/api/src/modules/conversation/conversation.module.ts",
+      "line": 11,
+      "exported": true
+    },
+    {
+      "name": "ConversationRequestDto",
+      "kind": "class",
+      "file": "apps/api/src/modules/conversation/dto/conversation-request.dto.ts",
+      "line": 3,
+      "exported": true
+    },
+    {
+      "name": "ConversationResponseDto",
+      "kind": "class",
+      "file": "apps/api/src/modules/conversation/dto/conversation-response.dto.ts",
+      "line": 1,
+      "exported": true
+    },
+    {
+      "name": "ConversationService",
+      "kind": "class",
+      "file": "apps/api/src/modules/conversation/conversation.service.ts",
+      "line": 14,
+      "exported": true
+    },
+    {
+      "name": "CreateTenantDto",
+      "kind": "class",
+      "file": "apps/api/src/modules/tenant/dto/create-tenant.dto.ts",
+      "line": 3,
+      "exported": true
+    },
+    {
+      "name": "DatabaseModule",
+      "kind": "class",
+      "file": "apps/api/src/infrastructure/database/database.module.ts",
+      "line": 9,
+      "exported": true
+    },
+    {
+      "name": "GuardrailCheckDto",
+      "kind": "class",
+      "file": "apps/api/src/modules/guardrails/dto/guardrail-check.dto.ts",
+      "line": 3,
+      "exported": true
+    },
+    {
+      "name": "GuardrailResponseDto",
+      "kind": "class",
+      "file": "apps/api/src/modules/guardrails/dto/guardrail-response.dto.ts",
+      "line": 1,
+      "exported": true
+    },
+    {
+      "name": "GuardrailsController",
+      "kind": "class",
+      "file": "apps/api/src/modules/guardrails/guardrails.controller.ts",
+      "line": 7,
+      "exported": true
+    },
+    {
+      "name": "GuardrailsModule",
+      "kind": "class",
+      "file": "apps/api/src/modules/guardrails/guardrails.module.ts",
+      "line": 9,
+      "exported": true
+    },
+    {
+      "name": "GuardrailsService",
+      "kind": "class",
+      "file": "apps/api/src/modules/guardrails/guardrails.service.ts",
+      "line": 6,
+      "exported": true
+    },
+    {
+      "name": "HealthController",
+      "kind": "class",
+      "file": "apps/api/src/modules/health/health.controller.ts",
+      "line": 7,
+      "exported": true
+    },
+    {
+      "name": "HealthModule",
+      "kind": "class",
+      "file": "apps/api/src/modules/health/health.module.ts",
+      "line": 9,
+      "exported": true
+    },
+    {
+      "name": "LlmController",
+      "kind": "class",
+      "file": "apps/api/src/modules/llm/llm.controller.ts",
+      "line": 7,
+      "exported": true
+    },
+    {
+      "name": "LlmModule",
+      "kind": "class",
+      "file": "apps/api/src/modules/llm/llm.module.ts",
+      "line": 10,
+      "exported": true
+    },
+    {
+      "name": "LlmService",
+      "kind": "class",
+      "file": "apps/api/src/modules/llm/llm.service.ts",
+      "line": 7,
+      "exported": true
+    },
+    {
+      "name": "LoggerModule",
+      "kind": "class",
+      "file": "omniware-ai-core/apps/api/src/infrastructure/logger/logger.module.ts",
+      "line": 9,
+      "exported": true
+    },
+    {
+      "name": "LoggerService",
+      "kind": "class",
+      "file": "omniware-ai-core/apps/api/src/infrastructure/logger/logger.service.ts",
+      "line": 6,
+      "exported": true
+    },
+    {
+      "name": "LoginDto",
+      "kind": "class",
+      "file": "apps/api/src/modules/auth/dto/login.dto.ts",
+      "line": 3,
+      "exported": true
+    },
+    {
+      "name": "ObservabilityController",
+      "kind": "class",
+      "file": "apps/api/src/modules/observability/observability.controller.ts",
+      "line": 5,
+      "exported": true
+    },
+    {
+      "name": "ObservabilityModule",
+      "kind": "class",
+      "file": "apps/api/src/modules/observability/observability.module.ts",
+      "line": 9,
+      "exported": true
+    },
+    {
+      "name": "ObservabilityService",
+      "kind": "class",
+      "file": "apps/api/src/modules/observability/observability.service.ts",
+      "line": 5,
+      "exported": true
+    },
+    {
+      "name": "PrismaService",
+      "kind": "class",
+      "file": "apps/api/src/infrastructure/database/prisma.service.ts",
+      "line": 7,
+      "exported": true
+    },
+    {
+      "name": "QueueModule",
+      "kind": "class",
+      "file": "apps/api/src/infrastructure/queue/queue.module.ts",
+      "line": 22,
+      "exported": true
+    },
+    {
+      "name": "RedisService",
+      "kind": "class",
+      "file": "apps/api/src/infrastructure/cache/redis.service.ts",
+      "line": 7,
+      "exported": true
+    },
+    {
+      "name": "RefreshTokenDto",
+      "kind": "class",
+      "file": "apps/api/src/modules/auth/dto/refresh-token.dto.ts",
+      "line": 3,
+      "exported": true
+    },
+    {
+      "name": "Tenant",
+      "kind": "interface",
+      "file": "apps/api/src/modules/tenant/entities/tenant.entity.ts",
+      "line": 1,
+      "exported": true
+    },
+    {
+      "name": "TenantController",
+      "kind": "class",
+      "file": "apps/api/src/modules/tenant/tenant.controller.ts",
+      "line": 7,
+      "exported": true
+    },
+    {
+      "name": "TenantModule",
+      "kind": "class",
+      "file": "apps/api/src/modules/tenant/tenant.module.ts",
+      "line": 9,
+      "exported": true
+    },
+    {
+      "name": "TenantService",
+      "kind": "class",
+      "file": "apps/api/src/modules/tenant/tenant.service.ts",
+      "line": 7,
+      "exported": true
+    },
+    {
+      "name": "TokenResponseDto",
+      "kind": "class",
+      "file": "apps/api/src/modules/auth/dto/token-response.dto.ts",
+      "line": 1,
+      "exported": true
+    },
+    {
+      "name": "validate",
+      "kind": "function",
+      "file": "omniware-ai-core/apps/api/src/config/env.validation.ts",
+      "line": 57,
+      "exported": true
+    }
+  ],
+  "dependencies": {
+    "mostImported": [
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/tenant/entities/tenant.entity.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/tenant/dto/create-tenant.dto.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/tenant/tenant.service.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/observability/observability.service.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/llm/dto/completion-request.dto.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/llm/dto/completion-response.dto.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/llm/llm.service.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/guardrails/dto/guardrail-check.dto.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/guardrails/dto/guardrail-response.dto.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/guardrails/guardrails.service.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/conversation/dto/conversation-request.dto.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/conversation/dto/conversation-response.dto.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/conversation/conversation.service.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/channels/channel-registry.service.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/channels/channel.interface.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/auth/dto/login.dto.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/auth/dto/refresh-token.dto.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/auth/dto/token-response.dto.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/apps/api/src/modules/auth/auth.service.ts",
+        "importedBy": 2
+      },
+      {
+        "file": "/home/thiagod/Documentos/Projetos Pessoais/Omniware AI/omniware-ai-core/apps/api/src/app.module.ts",
+        "importedBy": 1
+      }
+    ]
+  },
+  "stats": {
+    "totalSymbols": 48,
+    "exportedSymbols": 44,
+    "analysisTimeMs": 226
+  }
+}

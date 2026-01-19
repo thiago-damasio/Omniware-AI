@@ -1,0 +1,266 @@
+// Omniware AI - Prisma Schema
+// Database: PostgreSQL 16 + pgvector extension
+// ORM: Prisma 5.x
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [pgvector(map: "vector", schema: "public")]
+}
+
+// ============================================================================
+// MULTI-TENANCY & AUTH
+// ============================================================================
+
+model Tenant {
+  id        String   @id @default(uuid())
+  name      String
+  slug      String   @unique
+  plan      Plan     @default(FREE)
+  settings  Json     @default("{}")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  users         User[]
+  conversations Conversation[]
+  skills        Skill[]
+
+  @@map("tenants")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  tenantId  String   @map("tenant_id")
+  email     String
+  name      String
+  role      Role     @default(VIEWER)
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, email])
+  @@index([tenantId])
+  @@map("users")
+}
+
+enum Plan {
+  FREE
+  PRO
+  ENTERPRISE
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  OPERATOR
+  VIEWER
+  DEVELOPER
+}
+
+// ============================================================================
+// CONVERSATIONAL CORE
+// ============================================================================
+
+model Conversation {
+  id         String             @id @default(uuid())
+  tenantId   String             @map("tenant_id")
+  channelId  String             @map("channel_id") // "whatsapp", "webchat", etc.
+  externalId String             @map("external_id") // Phone number, user ID, etc.
+  status     ConversationStatus @default(ACTIVE)
+  language   String?            // "pt-BR", "en-US", etc.
+  metadata   Json               @default("{}") // Flexible storage for channel-specific data
+  createdAt  DateTime           @default(now()) @map("created_at")
+  updatedAt  DateTime           @updatedAt @map("updated_at")
+
+  // Relations
+  tenant   Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  messages Message[]
+
+  @@unique([tenantId, channelId, externalId])
+  @@index([tenantId, status])
+  @@index([channelId, externalId])
+  @@map("conversations")
+}
+
+model Message {
+  id             String      @id @default(uuid())
+  conversationId String      @map("conversation_id")
+  direction      Direction // INBOUND or OUTBOUND
+  contentType    ContentType @default(TEXT) @map("content_type")
+  content        String      @db.Text
+  rawPayload     Json?       @map("raw_payload") // Original webhook payload
+  llmTokensIn    Int?        @map("llm_tokens_in")
+  llmTokensOut   Int?        @map("llm_tokens_out")
+  llmModel       String?     @map("llm_model") // e.g., "gpt-4o", "claude-3.5-sonnet"
+  latencyMs      Int?        @map("latency_ms")
+  createdAt      DateTime    @default(now()) @map("created_at")
+
+  // Relations
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@index([createdAt]) // For analytics queries
+  @@map("messages")
+}
+
+enum ConversationStatus {
+  ACTIVE // Normal conversation flow
+  WAITING_HUMAN // Escalated, waiting for human takeover
+  HUMAN_TAKEOVER // Human operator actively responding
+  CLOSED // Conversation ended
+}
+
+enum Direction {
+  INBOUND // User → System
+  OUTBOUND // System → User
+}
+
+enum ContentType {
+  TEXT
+  AUDIO
+  IMAGE
+  DOCUMENT
+  LOCATION
+  TEMPLATE // WhatsApp template message
+}
+
+// ============================================================================
+// SKILLS ENGINE
+// ============================================================================
+
+model Skill {
+  id          String     @id @default(uuid())
+  tenantId    String     @map("tenant_id")
+  name        String // e.g., "consultarCep", "createTicket"
+  description String     @db.Text
+  type        SkillType // REST or MCP
+  config      Json // REST: {endpoint, method, headers}, MCP: {server, tool}
+  isActive    Boolean    @default(true) @map("is_active")
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+
+  // Relations
+  tenant     Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  executions SkillExecution[]
+
+  @@unique([tenantId, name])
+  @@index([tenantId, isActive])
+  @@map("skills")
+}
+
+model SkillExecution {
+  id           String   @id @default(uuid())
+  skillId      String   @map("skill_id")
+  messageId    String?  @map("message_id") // Optional link to triggering message
+  input        Json // Parameters sent to skill
+  output       Json? // Result from skill
+  status       String // "success", "error", "timeout"
+  errorMessage String?  @map("error_message") @db.Text
+  latencyMs    Int?     @map("latency_ms")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  // Relations
+  skill Skill @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@index([skillId, createdAt])
+  @@index([createdAt])
+  @@map("skill_executions")
+}
+
+enum SkillType {
+  REST // HTTP API call
+  MCP // Model Context Protocol agent
+  DATABASE // Direct database query
+  SCRIPT // Sandboxed JS script
+}
+
+// ============================================================================
+// KNOWLEDGE ENGINE (RAG)
+// ============================================================================
+
+model KnowledgeChunk {
+  id         String                     @id @default(uuid())
+  tenantId   String                     @map("tenant_id")
+  sourceId   String                     @map("source_id") // ID of the document/URL
+  sourceType String                     @map("source_type") // "PDF", "URL", "TEXT"
+  content    String                     @db.Text
+  embedding  Unsupported("vector(1536)")? // OpenAI text-embedding-3-small dimension
+  metadata   Json                       @default("{}") // { title, page, section, etc. }
+  createdAt  DateTime                   @default(now()) @map("created_at")
+
+  @@index([tenantId, sourceId])
+  @@map("knowledge_chunks")
+}
+
+// NOTE: To enable pgvector, run in PostgreSQL:
+// CREATE EXTENSION IF NOT EXISTS vector;
+// CREATE INDEX ON knowledge_chunks USING hnsw (embedding vector_cosine_ops);
+
+// ============================================================================
+// OBSERVABILITY & AUDIT
+// ============================================================================
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  tenantId  String   @map("tenant_id")
+  userId    String?  @map("user_id")
+  action    String // "conversation.created", "skill.executed", etc.
+  resource  String // Resource type: "conversation", "skill", etc.
+  resourceId String? @map("resource_id")
+  metadata  Json    @default("{}")
+  ipAddress String? @map("ip_address")
+  userAgent String? @map("user_agent") @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([tenantId, action, createdAt])
+  @@index([resourceId])
+  @@map("audit_logs")
+}
+
+// ============================================================================
+// SYSTEM CONFIGURATION
+// ============================================================================
+
+model SystemSetting {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     Json
+  isPublic  Boolean  @default(false) @map("is_public") // If true, can be accessed without auth
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("system_settings")
+}
+
+// ============================================================================
+// NOTES
+// ============================================================================
+
+// Multi-tenancy:
+// - All main entities have tenantId
+// - Use Row-Level Security (RLS) in PostgreSQL for additional isolation
+// - Indexes optimize tenant-scoped queries
+
+// Scalability:
+// - Conversations and Messages will be the largest tables
+// - Consider partitioning by tenant or date when reaching millions of rows
+
+// Extensions needed:
+// - pgvector for embeddings (Knowledge Engine)
+//
+// Run after deploying:
+// ```sql
+// CREATE EXTENSION IF NOT EXISTS vector;
+// CREATE INDEX knowledge_chunks_embedding_idx 
+//   ON knowledge_chunks 
+//   USING hnsw (embedding vector_cosine_ops);
+// ```
