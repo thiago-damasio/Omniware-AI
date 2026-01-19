@@ -36,31 +36,48 @@ export class SkillRegistryService {
     }
 
     /**
-     * Register a new REST skill (for MVP/Seeding)
+     * Get all skills for a tenant (CRUD)
      */
-    async registerRestSkill(params: {
-        tenantId: string;
-        name: string;
-        description: string;
-        endpoint: string;
-        method: string;
-        headers?: any;
-        parametersSchema?: any;
-    }): Promise<Skill> {
+    async findAll(tenantId: string): Promise<Skill[]> {
+        return this.prisma.skill.findMany({
+            where: { tenantId },
+        });
+    }
+
+    /**
+     * Get a specific skill by ID (CRUD)
+     */
+    async findOne(id: string): Promise<Skill | null> {
+        return this.prisma.skill.findUnique({
+            where: { id },
+        });
+    }
+
+    /**
+     * Create a new skill (CRUD)
+     */
+    async create(data: any): Promise<Skill> {
         return this.prisma.skill.create({
-            data: {
-                tenantId: params.tenantId,
-                name: params.name,
-                description: params.description,
-                type: 'REST',
-                config: {
-                    endpoint: params.endpoint,
-                    method: params.method,
-                    headers: params.headers,
-                    parametersSchema: params.parametersSchema,
-                } as any,
-                isActive: true,
-            },
+            data,
+        });
+    }
+
+    /**
+     * Update a skill (CRUD)
+     */
+    async update(id: string, data: any): Promise<Skill> {
+        return this.prisma.skill.update({
+            where: { id },
+            data,
+        });
+    }
+
+    /**
+     * Remove a skill (CRUD)
+     */
+    async remove(id: string): Promise<Skill> {
+        return this.prisma.skill.delete({
+            where: { id },
         });
     }
 }

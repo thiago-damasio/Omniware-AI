@@ -4,6 +4,8 @@ import { LLMService } from '../../llm/llm.service';
 import { SkillRegistryService } from '../../skills/skill-registry.service';
 import { SkillExecutorService } from '../../skills/skill-executor.service';
 import { GuardrailsService } from '../../guardrails/guardrails.service';
+import { KnowledgeService } from '../../knowledge/knowledge.service';
+
 
 export interface NormalizedMessage {
     channelId: string;
@@ -22,6 +24,7 @@ export class OrchestratorService {
         private skillRegistry: SkillRegistryService,
         private skillExecutor: SkillExecutorService,
         private guardrails: GuardrailsService,
+        private knowledge: KnowledgeService,
     ) { }
 
     async processInboundMessage(message: NormalizedMessage): Promise<string> {
@@ -70,6 +73,25 @@ export class OrchestratorService {
                 },
             }));
 
+            // Add built-in knowledge search tool
+            tools.push({
+                type: 'function',
+                function: {
+                    name: 'search_knowledge',
+                    description: 'Search the internal knowledge base for company specific information, policies, or technical documentation.',
+                    parameters: {
+                        type: 'object',
+                        properties: {
+                            query: {
+                                type: 'string',
+                                description: 'The search query or keyword',
+                            },
+                        },
+                        required: ['query'],
+                    },
+                },
+            } as any);
+
             // 5. Generate AI response (might include tool calls)
             let llmResponse = await this.llmService.generateResponse(
                 history,
@@ -85,12 +107,23 @@ export class OrchestratorService {
                     const skillName = toolCall.function.name;
                     const skillArgs = JSON.parse(toolCall.function.arguments);
 
-                    const skill = skills.find(s => s.name === skillName);
-                    if (skill) {
-                        const result = await this.skillExecutor.executeSkill(skill, skillArgs);
+                    let result: any;
 
+                    if (skillName === 'search_knowledge') {
+                        this.logger.log(`Executing built-in search_knowledge: ${skillArgs.query}`);
+                        result = await this.knowledge.search({
+                            tenantId: session.tenantId,
+                            query: skillArgs.query,
+                        });
+                    } else {
+                        const skill = skills.find(s => s.name === skillName);
+                        if (skill) {
+                            result = await this.skillExecutor.executeSkill(skill, skillArgs);
+                        }
+                    }
+
+                    if (result !== undefined) {
                         // Second call to LLM to summarize results
-                        // We append the result to the conversation context (mocking for now)
                         const updatedHistory = [
                             ...history,
                             { role: 'user', content: message.content } as any,
@@ -100,11 +133,12 @@ export class OrchestratorService {
 
                         llmResponse = await this.llmService.generateResponse(
                             updatedHistory,
-                            'Resuma o resultado acima para o usuário em português.',
+                            'Resuma o resultado acima para o usuário em português de forma concisa.',
                             undefined
                         );
                     }
                 }
+
             }
 
             // 7. Guardrails: Outbound PII masking

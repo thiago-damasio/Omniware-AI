@@ -45,4 +45,22 @@ export class OpenAIProvider {
             throw error;
         }
     }
+
+    /**
+     * Generate embeddings for a given text
+     */
+    async generateEmbedding(text: string): Promise<number[]> {
+        try {
+            const response = await this.client.embeddings.create({
+                model: 'text-embedding-3-small',
+                input: text,
+            });
+
+            return response.data[0].embedding;
+        } catch (error: any) {
+            this.logger.error(`OpenAI Embedding error: ${error.message}`, error.stack);
+            throw error;
+        }
+    }
 }
+

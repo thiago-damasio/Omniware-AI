@@ -43,4 +43,9 @@ export class LLMService {
             throw error;
         }
     }
+
+    async generateEmbedding(text: string): Promise<number[]> {
+        return this.openai.generateEmbedding(text);
+    }
 }
+

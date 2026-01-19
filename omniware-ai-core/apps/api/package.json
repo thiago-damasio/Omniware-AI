@@ -27,6 +27,7 @@
     "@casl/ability": "^6.5.0",
     "@google/generative-ai": "^0.2.1",
     "@langchain/openai": "^1.2.2",
+    "@modelcontextprotocol/sdk": "^1.25.2",
     "@nestjs/axios": "^4.0.1",
     "@nestjs/bullmq": "^10.0.1",
     "@nestjs/common": "^10.3.0",

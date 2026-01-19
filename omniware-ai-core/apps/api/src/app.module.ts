@@ -11,8 +11,10 @@ import configuration from './config/configuration';
 import { LLMModule } from './modules/llm/llm.module';
 import { OrchestratorModule } from './modules/conversation/orchestrator/orchestrator.module';
 import { GuardrailsModule } from './modules/guardrails/guardrails.module';
-import { WebChatModule } from './modules/channels/webchat/webchat.module';
+import { TenantModule } from './modules/tenant/tenant.module';
+import { KnowledgeModule } from './modules/knowledge/knowledge.module';
 import { ObservabilityModule } from './modules/observability/observability.module';
+import { WebChatModule } from './modules/channels/webchat/webchat.module';
 
 @Module({
   imports: [
@@ -29,6 +31,8 @@ import { ObservabilityModule } from './modules/observability/observability.modul
     ObservabilityModule,
 
     // Core Modules
+    TenantModule,
+    KnowledgeModule,
     SessionModule,
     LLMModule,
     OrchestratorModule,

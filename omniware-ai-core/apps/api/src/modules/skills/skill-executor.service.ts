@@ -3,11 +3,20 @@ import { HttpService } from '@nestjs/axios';
 import { firstValueFrom } from 'rxjs';
 import { Skill } from '@prisma/client';
 
+import { DatabaseExecutor } from './executors/database.executor';
+import { ScriptExecutor } from './executors/script.executor';
+import { McpExecutor } from './executors/mcp.executor';
+
 @Injectable()
 export class SkillExecutorService {
     private readonly logger = new Logger(SkillExecutorService.name);
 
-    constructor(private httpService: HttpService) { }
+    constructor(
+        private httpService: HttpService,
+        private dbExecutor: DatabaseExecutor,
+        private scriptExecutor: ScriptExecutor,
+        private mcpExecutor: McpExecutor,
+    ) { }
 
     /**
      * Execute a skill with given parameters
@@ -18,6 +27,19 @@ export class SkillExecutorService {
         if (skill.type === 'REST') {
             return this.executeRestSkill(skill, params);
         }
+
+        if ((skill.type as string) === 'DATABASE') {
+            return this.dbExecutor.execute(skill, params);
+        }
+
+        if ((skill.type as string) === 'SCRIPT') {
+            return this.scriptExecutor.execute(skill, params);
+        }
+
+        if (skill.type === 'MCP') {
+            return this.mcpExecutor.execute(skill, params);
+        }
+
 
         throw new Error(`Skill type ${skill.type} not supported yet`);
     }

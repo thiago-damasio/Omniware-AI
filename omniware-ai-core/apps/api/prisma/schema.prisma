@@ -30,11 +30,14 @@ model Tenant {
   users         User[]
   conversations Conversation[]
   skills        Skill[]
+  flows         Flow[]
 
   @@map("tenants")
 }
 
+
 model User {
+
   id        String   @id @default(uuid())
   tenantId  String   @map("tenant_id")
   email     String
@@ -263,4 +266,23 @@ model SystemSetting {
 // CREATE INDEX knowledge_chunks_embedding_idx 
 //   ON knowledge_chunks 
 //   USING hnsw (embedding vector_cosine_ops);
-// ```
+// ============================================================================
+// FLOW ENGINE
+// ============================================================================
+
+model Flow {
+  id        String   @id @default(uuid())
+  tenantId  String   @map("tenant_id")
+  name      String
+  nodes     Json // Array of flow nodes
+  edges     Json // Array of flow edges
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, name])
+  @@map("flows")
+}
