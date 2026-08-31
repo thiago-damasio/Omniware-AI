@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:antigravity.google)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "Bash(find:*)"
+    ]
+  }
+}
